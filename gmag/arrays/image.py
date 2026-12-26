@@ -57,7 +57,6 @@ import gzip
 import wget
 
 import gmag
-from gmag.config import get_config_file
 
 from gmag import utils
 

@@ -55,13 +55,11 @@ References
 import os
 import wget
 import pandas as pd
-import numpy as np
 
 import cdflib
 import gmag
 
 from gmag import utils
-from urllib.parse import urljoin
 
 local_dir = os.path.join(gmag.config_set['data_dir'], 'magnetometer', 'THEMIS')
 http_dir = gmag.config_set['th_http']

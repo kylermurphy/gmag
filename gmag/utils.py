@@ -8,7 +8,6 @@ import pandas as pd
 import numpy as np
 import os
 
-import gmag
 
 def l_dipole(cgm_lat):
 
