@@ -54,7 +54,6 @@ import os
 import pandas as pd
 import numpy as np
 import gzip
-import wget
 
 import gmag
 
@@ -198,7 +197,7 @@ def download(sdate=None,
                 hlink = hlink+'&compress'
             #download data
             print(hlink)
-            req = wget.download(hlink,out=fn,bar=wget.bar_adaptive)
+            req = utils.download_file(hlink, fn)
             print('\n {}'.format(req))
         else:
             print('File {0} exists use force=True to download'.format(row['fname']))

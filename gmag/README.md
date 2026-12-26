@@ -2,7 +2,7 @@
 
 ```pip install -e .```
 
-Requires: Pandas, NumPy, wget, requests, cdflib.
+Requires: Pandas, NumPy, requests, cdflib.
 
 # Some information on the stations and arrays. 
 

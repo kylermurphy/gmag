@@ -6,7 +6,7 @@
 
 ```pip install -e .```
 
-Requires: Pandas, NumPy, wget, requests, cdflib.
+Requires: Pandas, NumPy, requests, cdflib.
 
 ## gmagrc
 

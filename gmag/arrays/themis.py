@@ -53,7 +53,7 @@ References
 
 
 import os
-import wget
+import requests
 import pandas as pd
 
 import cdflib
@@ -149,8 +149,6 @@ def download(site=None,
              verbose=True):
     """Download THEMIS magnetometer data from the THEMIS website
 
-    Requires wget to download data.
-
     Parameters
     ----------
     site : str
@@ -184,8 +182,8 @@ def download(site=None,
             if os.path.exists(fn):
                 os.remove(fn)
             try:
-                wget.download(row['hdir']+row['fname'], out=row['dir'])
-            except:
+                utils.download_file(row['hdir']+row['fname'], fn)
+            except requests.exceptions.RequestException:
                 print('HTTP file not found {0}'.format(row['fname']))
         elif verbose:
             print('File {0} exists use force=True to download'.format(

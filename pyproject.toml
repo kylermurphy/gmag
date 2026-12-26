@@ -14,8 +14,8 @@ authors = [{ name = "Kyle Murphy", email = "kylemurphy.spacephys@gmail.com" }]
 dependencies = [
     "pandas>=1.5.3",
     "numpy",
-    "wget",
     "requests",
+    "urllib3",
     "cdflib>=1.0.4",
     "chardet",
 ]
