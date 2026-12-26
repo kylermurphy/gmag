@@ -272,12 +272,14 @@ def load(site: str = ['AND'],
         col[3:6] = ['hh', 'mm', 'ss']
 
         # read in data
-        i_df = pd.read_csv(fn, delim_whitespace=True, header=None,
-                           skiprows=2, names=col, parse_dates=[[0, 1, 2, 3, 4, 5]])
-        i_df = i_df.rename(index=str, columns={"YYYY_MM_DD_hh_mm_ss": "t"})
+        i_df = pd.read_csv(fn, sep=r'\s+', header=None,
+                           skiprows=2, names=col)
 
-        i_df['t'] = pd.to_datetime(
-            i_df['t'].astype(str), format='%Y %m %d %H %M %S')
+        # combine the first six columns into the time
+        t = pd.to_datetime(i_df.iloc[:, :6].set_axis(
+            ['year', 'month', 'day', 'hour', 'minute', 'second'], axis=1))
+        i_df = i_df.iloc[:, 6:]
+        i_df.insert(0, 't', t)
 
         d_df = pd.concat([d_df, i_df], ignore_index=True)
 
