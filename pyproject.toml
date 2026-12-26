@@ -31,7 +31,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-dev = ["ruff"]
+dev = ["pytest>=7", "ruff"]
 
 [project.urls]
 Homepage = "https://github.com/kylermurphy/gmag/"
@@ -47,3 +47,6 @@ gmag = ["Stations/*", "gmagrc_example"]
 [tool.ruff.lint]
 # Real errors only: syntax (E9) and pyflakes (F), no style rules.
 select = ["E9", "F"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

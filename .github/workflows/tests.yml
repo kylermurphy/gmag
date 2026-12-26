@@ -30,7 +30,7 @@ jobs:
           pip install -e ".[dev]"
 
       - name: Lint
-        run: ruff check gmag
+        run: ruff check gmag tests
 
       - name: Import every module
         # importing gmag reads ~/.gmag/gmagrc, and data_dir has to be set in it
@@ -38,3 +38,6 @@ jobs:
           mkdir -p ~/.gmag
           sed "s#^;data_dir.*#data_dir = $RUNNER_TEMP/gmag_data#" gmag/gmagrc_example > ~/.gmag/gmagrc
           python -c "import gmag.efield, gmag.utils; from gmag.arrays import canopus, carisma, image, themis"
+
+      - name: Test
+        run: pytest
