@@ -150,8 +150,6 @@ def download(site=None,
              force=False,
              verbose=True):
     """Download CARISMA magnetometer data from the CARISMA website
-    
-    Requires wget to download data.
 
     Parameters
     ----------

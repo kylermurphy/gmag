@@ -14,8 +14,8 @@ authors = [{ name = "Kyle Murphy", email = "kylemurphy.spacephys@gmail.com" }]
 dependencies = [
     "pandas>=1.5.3",
     "numpy",
-    "wget",
     "requests",
+    "urllib3",
     "cdflib>=1.0.4",
     "chardet",
 ]
@@ -26,7 +26,12 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Physics",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff"]
 
 [project.urls]
 Homepage = "https://github.com/kylermurphy/gmag/"
@@ -38,3 +43,10 @@ include = ["gmag*"]
 # Read from the installed package directory by gmag.utils / gmag.config,
 # so they must ship in wheels (setup.py never included them).
 gmag = ["Stations/*", "gmagrc_example"]
+
+[tool.ruff.lint]
+# Real errors only: syntax (E9) and pyflakes (F), no style rules.
+select = ["E9", "F"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

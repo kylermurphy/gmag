@@ -11,7 +11,7 @@ others), loading into pandas DataFrames. Mature (since 2019, v2.0.2). Also inclu
 
 ## Environment & install
 - Python **>= 3.10**.
-- Legacy `setup.py` build (no pyproject yet — task **GMAG-1**).
+- Build: `pyproject.toml` (PEP 621, setuptools ≥ 77); `setup.py` is gone (GMAG-1).
 - Install: `pip install -e .`  (deps: pandas, numpy, wget, requests, cdflib, chardet)
 - Data locations are set via a `gmagrc` file (see `gmagrc_example`) — it defines local
   download/cache directories and the HTTP source URLs per array.
@@ -37,7 +37,13 @@ others), loading into pandas DataFrames. Mature (since 2019, v2.0.2). Also inclu
 
 Durable facts from past tasks, promoted from `log/<ID>.md` by `mark-done` (max ~15).
 
-_None yet._
+- The build is `pyproject.toml` (setuptools ≥ 77). Any new data file the package reads from
+  its own directory must be added to `[tool.setuptools.package-data]`, or wheels won't
+  include it (only editable installs would work). (GMAG-1)
+- `import gmag` needs a config file (`~/.gmag/gmagrc`) with `data_dir` set; the shipped
+  `gmagrc_example` has it commented out. Tests/CI must create one in a temp `HOME`. (GMAG-1)
+- `load_station_coor()` returns `None` silently when a year's station file is missing;
+  check for `None` in tests. (GMAG-1)
 
 ## Task protocol (dev-hub tasks)
 
@@ -48,8 +54,10 @@ board row alone.
 - **Branch** `task/<ID>-<slug>` off the default branch; never commit to `main`.
 - **First commit:** sync this file from its dev-hub master
   (`repos/gmag/CLAUDE.md`). Edit instructions in the master, never here.
-- **Plan** saved to dev-hub `log/<ID>.md` before heavy work (`plan-task <ID>`); a `plan <ID>`
-  dry run saves nothing. **Draft PR** following dev-hub's `templates/PULL_REQUEST_TEMPLATE.md`
+- **Plan** saved to dev-hub `log/<ID>.md` before heavy work, naming who does each step (main
+  model or a subagent). `plan-task <ID>` discusses it and **waits for Kyle's go**;
+  `run-task <ID>` plans and runs without waiting, stopping only under dev-hub `CLAUDE.md` →
+  When to stop and ask. A `plan <ID>` dry run saves nothing. **Draft PR** following dev-hub's `templates/PULL_REQUEST_TEMPLATE.md`
   (not copied here): ID, what, why, how tested, DoD check.
 - **Bookkeeping** (`log/<ID>.md`, `TASK_LOG.md` row, board Status → `WIP`) goes straight to
   dev-hub `main`. In a branch-restricted session it goes to the designated branch with an
@@ -60,6 +68,10 @@ board row alone.
   `task/<ID>+<ID>+…-<slug>` and one PR for up to 5 simple tasks; each keeps its own log, and
   commits are prefixed with their ID. A `Blocked` task is dropped from the batch; the rest
   ship. Rules: dev-hub `CLAUDE.md` → Batches.
+- **Features** (dev-hub `FEATURE_BOARD.md`): larger work on one long-lived branch
+  `feature/<ID>-<slug>` (IDs like `<PREFIX>FA`). Its subtasks (`<PREFIX>FA1`, …) are committed
+  straight onto it, each commit prefixed with the subtask ID, after merging the default branch
+  in; one draft PR into `main` carries the whole feature. Rules: dev-hub `CLAUDE.md` → Features.
 - **Learnings:** mark lasting findings as `Learning:` lines in the log; `mark-done` promotes
   them into `## Learnings` above (via the master).
 - **Subagents:** delegate only broad/mechanical work to cheaper models, per dev-hub
